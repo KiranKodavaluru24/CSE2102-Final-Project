@@ -1,0 +1,64 @@
+<!DOCTYPE HTML>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Quiz Question</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div th:if="${lastResult != null}"
+         th:class="${lastResult.correct} ? 'alert alert-success' : 'alert alert-danger'">
+        <strong th:text="${lastResult.correct} ? 'Correct! ' : 'Incorrect. '"></strong>
+        <span th:text="${lastResult.question.explanation}"></span>
+    </div>
+
+    <div th:if="${errorMessage != null}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+    <div class="card">
+        <div class="meta-bar">
+            <span>
+                Player: <strong th:text="${quiz.playerName}">Guest</strong> •
+                <span class="badge" th:text="${quiz.currentQuestion.category}">Category</span>
+            </span>
+            <span>Score: <strong th:text="${quiz.score}">0</strong></span>
+        </div>
+
+        <div class="meta-bar">
+            <span>
+                Question <strong th:text="${count.count}">1</strong> of
+                <strong th:text="${quiz.totalQuestions}">5</strong>
+            </span>
+            <span th:text="${quiz.progressPercent} + '% complete'">0% complete</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" th:style="'width:' + ${quiz.progressPercent} + '%'"></div>
+        </div>
+
+        <p class="question-text" th:text="${myString.myString}">Question text goes here</p>
+
+        <form th:action="@{/get_question}" method="post">
+            <div class="option-group">
+                <label class="option-card" for="trueOption">
+                    <input type="radio" id="trueOption" name="answer" value="true">
+                    <span>True</span>
+                </label>
+
+                <label class="option-card" for="falseOption">
+                    <input type="radio" id="falseOption" name="answer" value="false">
+                    <span>False</span>
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-full">Submit Answer</button>
+        </form>
+
+        <div class="actions-row">
+            <a th:href="@{/reset-quiz}" class="btn btn-secondary btn-full">Restart / Change Topic</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

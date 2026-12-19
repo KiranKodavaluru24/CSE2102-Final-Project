@@ -1,0 +1,44 @@
+<!DOCTYPE HTML>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Quiz Results</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <div class="score-hero">
+            <span th:class="${quiz.passed} ? 'badge badge-success' : 'badge badge-danger'"
+                  th:text="${quiz.passed} ? 'PASSED' : 'KEEP PRACTICING'"></span>
+            <h1 style="margin-top: 0.75rem;" th:text="'Great effort, ' + ${quiz.playerName} + '!'">Quiz Complete!</h1>
+            <div class="score-big" th:text="${quiz.score} + ' / ' + ${quiz.totalQuestions}">0 / 0</div>
+            <p class="subtitle" th:text="'Final Percentage: ' + ${quiz.percentage} + '% (' + ${quiz.category} + ')'"></p>
+        </div>
+
+        <div class="actions-row">
+            <a th:href="@{/reset-quiz}" class="btn btn-full">Take Another Quiz</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Answer Review</h2>
+        <div class="review-item" th:each="item, stat : ${quiz.history}">
+            <div class="meta-bar">
+                <strong>Question <span th:text="${stat.count}">1</span></strong>
+                <span th:class="${item.correct} ? 'badge badge-success' : 'badge badge-danger'"
+                      th:text="${item.correct} ? 'Correct' : 'Wrong'"></span>
+            </div>
+            <p style="font-weight: 600; margin-bottom: 0.35rem;" th:text="${item.question.question}"></p>
+            <p style="font-size: 0.9rem;">
+                Your answer: <strong th:text="${item.userAnswer}">true</strong> |
+                Correct answer: <strong th:text="${item.question.answer}">true</strong>
+            </p>
+            <p style="font-size: 0.88rem; color: var(--muted); margin-top: 0.25rem;"
+               th:text="${item.question.explanation}"></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSE 2102 Quiz Server</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <span class="badge">CSE 2102 • Spring Boot + Thymeleaf</span>
+        <h1 style="margin-top: 0.75rem;">True / False Knowledge Quiz</h1>
+        <p class="subtitle">Test your knowledge across Astronomy and Software Engineering.</p>
+
+        <form th:action="@{/start-quiz}" method="post">
+            <div class="form-group">
+                <label for="playerName">Your Name</label>
+                <input type="text" id="playerName" name="playerName" class="form-control" placeholder="Enter your name (optional)">
+            </div>
+
+            <div class="form-group">
+                <label for="category">Topic Category</label>
+                <select id="category" name="category" class="form-control">
+                    <option value="ALL">All Topics (8 Questions)</option>
+                    <option value="Astronomy">Astronomy (5 Questions)</option>
+                    <option value="Software Engineering">Software Engineering (3 Questions)</option>
+                </select>
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox" id="shuffle" name="shuffle" value="true">
+                <label for="shuffle">Shuffle question order</label>
+            </div>
+
+            <button type="submit" class="btn btn-full">Start Quiz</button>
+        </form>
+    </div>
+
+    <div class="card" th:if="${!#lists.isEmpty(pastScores)}">
+        <h2>Recent Session Attempts</h2>
+        <ul style="padding-left: 1.25rem; color: var(--muted);">
+            <li th:each="entry : ${pastScores}" th:text="${entry}"></li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>
