@@ -1,0 +1,17 @@
+# Compiled java files
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE & OS files
+.vscode/
+.idea/
+*iml
+.DS_Store
+Thumbs.db
+
+#Build / Test ouputs
+bin/ 
+out/
+target/
